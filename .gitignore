@@ -1,0 +1,13 @@
+# Só o site vai pro GitHub: index.html + assets/img
+# Materiais de trabalho (prints, fotos originais, skill) ficam só no computador
+/10k-websites-skill/
+/.claude/
+/assets/*
+!/assets/img/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+node_modules/
+.vercel/

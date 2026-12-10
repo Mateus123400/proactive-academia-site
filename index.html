@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProActive Academia | Musculação em Maracajá</title>
+<meta name="description" content="Musculação com treino personalizado para cada aluno em Maracajá - SC. Planos a partir de R$ 79,90. Agende sua aula experimental pelo WhatsApp.">
+<meta property="og:title" content="ProActive Academia | Maracajá">
+<meta property="og:description" content="Treino personalizado, estrutura nova e acompanhamento de perto. Planos a partir de R$ 79,90.">
+<meta property="og:image" content="assets/img/fachada.webp">
+<meta name="theme-color" content="#0a1120">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1120;
+  --bg-2:#0d172b;
+  --surface:#121f3a;
+  --surface-2:#172747;
+  --line:rgba(170,195,255,.10);
+  --lime:#86c232;
+  --lime-hi:#a6e04a;
+  --lime-glow:rgba(134,194,50,.35);
+  --royal:#1f45b5;
+  --royal-hi:#3b6cf0;
+  --text:#eef2f8;
+  --muted:#9aa8c0;
+  --wa:#25d366;
+  --radius:20px;
+  --display:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --body:"Manrope", system-ui, sans-serif;
+  --logo:"Montserrat", "Manrope", sans-serif;
+  --max:1200px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* textura granulada, como o fundo do logo */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .65 0 0 0 0 .9 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+section{position:relative}
+
+/* ---------- tipografia ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--lime);
+}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--lime);border-radius:2px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+h2{font-size:clamp(42px,6vw,76px);font-weight:800;font-style:italic;margin:14px 0 18px}
+h2 em,h1 em{font-style:italic;color:var(--lime)}
+.lead{color:var(--muted);font-size:18px;max-width:600px}
+
+/* ---------- botões ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  padding:18px 30px;border-radius:999px;
+  font-family:var(--body);font-weight:800;font-size:16px;letter-spacing:.01em;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+  cursor:pointer;border:0;white-space:nowrap;
+}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-wa{
+  background:var(--lime);color:#0a1406;
+  box-shadow:0 10px 30px -8px var(--lime-glow), inset 0 -3px 0 rgba(0,0,0,.15);
+}
+.btn-wa:hover{transform:translateY(-3px);background:var(--lime-hi);box-shadow:0 18px 40px -10px var(--lime-glow)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn-lg{padding:22px 38px;font-size:18px}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:background .4s var(--ease), border-color .4s var(--ease), padding .4s var(--ease);
+  padding:18px 0;border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(10,17,32,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line);padding:12px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;line-height:1}
+.logo-mark{display:flex;align-items:center;gap:3px}
+.logo-mark i{display:block;background:var(--royal-hi);border-radius:3px;width:7px;height:24px}
+.logo > .logo-mark:first-child i:first-child,.logo > .logo-mark:last-child i:last-child{width:5px;height:14px}
+.logo-text b{display:block;font-family:var(--logo);font-weight:800;font-size:21px;color:var(--lime);letter-spacing:-.01em}
+.logo-text span{display:block;font-family:var(--logo);font-weight:500;font-size:9.5px;letter-spacing:.52em;color:#fff;margin-top:3px}
+.nav-links{display:flex;gap:30px;font-size:15px;font-weight:600;color:var(--muted)}
+.nav-links a{transition:color .3s}
+.nav-links a:hover{color:var(--text)}
+.nav .btn{padding:12px 20px;font-size:14px}
+.nav .btn svg{width:18px;height:18px}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;width:900px;height:900px;right:-300px;top:-200px;z-index:-1;
+  background:radial-gradient(circle, rgba(31,69,181,.35), transparent 60%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(58px,8vw,116px);font-weight:900;font-style:italic;margin:20px 0 24px}
+.hero h1 .line{display:block;overflow:hidden;padding-right:.08em}
+.hero h1 .line span{display:inline-block;transform:translateY(105%);animation:rise 1s var(--ease) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero .lead{font-size:18px;max-width:440px;margin-bottom:36px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-proof{display:flex;align-items:center;gap:14px;margin-top:38px;color:var(--muted);font-size:14.5px}
+.stars{color:#ffc83d;letter-spacing:2px;font-size:16px}
+.hero-proof strong{color:var(--text)}
+.hero-media{position:relative}
+/* pessoas recortadas + neon atrás */
+.hero-media{aspect-ratio:4/5}
+.neon{position:absolute;inset:0;pointer-events:none}
+.neon > span{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);border-radius:50%}
+.neon-glow{
+  width:110%;aspect-ratio:1;
+  background:
+    radial-gradient(circle at 35% 40%, rgba(134,194,50,.38), transparent 45%),
+    radial-gradient(circle at 65% 55%, rgba(59,108,240,.55), transparent 50%);
+  filter:blur(30px);
+  animation:glowPulse 6s ease-in-out infinite;
+}
+.neon-ring{
+  width:84%;aspect-ratio:1;
+  border:3px solid var(--lime-hi);
+  box-shadow:0 0 12px var(--lime), 0 0 40px var(--lime-glow), 0 0 90px rgba(134,194,50,.3), inset 0 0 30px rgba(134,194,50,.35);
+  animation:flicker 7s linear infinite;
+}
+.neon-ring2{
+  width:100%;aspect-ratio:1;
+  border:2px dashed rgba(59,108,240,.55);
+  animation:spin 40s linear infinite;
+}
+.neon-word{
+  font-family:var(--display);font-weight:900;font-style:italic;
+  font-size:clamp(140px,19vw,270px);line-height:1;letter-spacing:-.02em;
+  color:transparent;-webkit-text-stroke:2px rgba(166,224,74,.35);
+  top:22% !important;border-radius:0 !important;
+}
+.neon-dots{
+  width:70%;aspect-ratio:1;top:78% !important;border-radius:0 !important;
+  background-image:radial-gradient(rgba(170,195,255,.25) 1.5px, transparent 1.6px);background-size:18px 18px;
+  -webkit-mask-image:radial-gradient(ellipse at center, #000 20%, transparent 70%);mask-image:radial-gradient(ellipse at center, #000 20%, transparent 70%);
+}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes glowPulse{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
+.hero-people{position:relative;height:100%;animation:peopleIn 1.2s var(--ease) .25s both}
+.hero-people img{
+  position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  height:100%;width:auto;max-width:none;
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(166,224,74,.4));
+  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);mask-image:linear-gradient(180deg,#000 78%,transparent 99%);
+  will-change:transform;
+}
+@keyframes peopleIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.badge{
+  position:absolute;z-index:2;
+  background:rgba(13,23,43,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:18px;padding:14px 18px;
+  box-shadow:0 20px 40px -15px rgba(0,0,0,.7);
+  animation:float 6s ease-in-out infinite;
+}
+.badge small{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.badge b{font-family:var(--display);font-size:34px;font-weight:800;font-style:italic;color:var(--lime);line-height:1}
+.badge b sup{font-size:.5em;vertical-align:super;margin-right:2px}
+.badge-price{left:-34px;bottom:70px}
+.badge-tag{right:-20px;top:40px;display:flex;align-items:center;gap:12px;animation-delay:-3s}
+.badge-tag .dot{width:40px;height:40px;border-radius:12px;background:var(--royal);display:grid;place-items:center}
+.badge-tag .dot svg{width:22px;height:22px;color:#fff}
+.badge-tag span{font-weight:800;font-size:15px;line-height:1.2}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- faixa de palavras ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding:20px 0}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:marq 32s linear infinite}
+.marquee span{font-family:var(--display);font-weight:800;font-style:italic;font-size:34px;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px rgba(238,242,248,.35);display:flex;align-items:center;gap:48px}
+.marquee span::after{content:"";width:10px;height:10px;background:var(--lime);border-radius:50%}
+.marquee span:nth-child(3n+1){color:var(--text);-webkit-text-stroke:0}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- emocional ---------- */
+.emotional{padding:140px 0}
+.emo-big{
+  font-family:var(--display);font-weight:800;font-style:italic;text-transform:uppercase;
+  font-size:clamp(46px,7.6vw,110px);line-height:.96;max-width:1100px;
+}
+.emo-big .w{opacity:.14;transition:opacity .5s var(--ease), color .5s}
+.emo-big .w.on{opacity:1}
+.emo-big .w.hl.on{color:var(--lime)}
+.emotional .wrap{text-align:center}
+.emotional .emo-big{margin-left:auto;margin-right:auto}
+.emo-grid{display:grid;grid-template-columns:minmax(0,560px);justify-content:center;margin-top:70px;text-align:left}
+.emo-text p{color:var(--muted);font-size:18.5px;margin-bottom:20px}
+.emo-text p strong{color:var(--text)}
+/* painel ON/OFF (inspirado na parede da academia) */
+.switches{
+  background:linear-gradient(160deg,var(--surface),var(--bg-2));
+  border:1px solid var(--line);border-radius:var(--radius);padding:34px;
+}
+.switches h3{font-size:30px;font-style:italic;margin-bottom:6px}
+.switches > p{color:var(--muted);font-size:15px;margin-bottom:24px}
+.sw{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;
+  padding:16px 0;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;
+  color:var(--text);font-family:var(--display);font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.02em;
+  cursor:pointer;text-align:left;
+}
+.sw .toggle{width:64px;height:34px;border-radius:999px;background:#2a3655;position:relative;flex:none;transition:background .4s var(--ease)}
+.sw .toggle::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .4s var(--ease)}
+.sw[aria-pressed="true"] .toggle{background:var(--lime)}
+.sw[aria-pressed="true"] .toggle::after{transform:translateX(30px)}
+.sw .lbl{display:flex;align-items:center;gap:12px;flex:1}
+.sw .state{font-family:var(--body);font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;background:#2a3655;color:var(--muted);letter-spacing:.08em}
+.sw[aria-pressed="true"] .state{background:rgba(134,194,50,.18);color:var(--lime)}
+.sw.excuse .lbl{transition:opacity .4s, text-decoration-color .4s}
+.sw.excuse[aria-pressed="false"] .lbl{opacity:.45;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--lime)}
+.switch-result{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--ease), opacity .6s var(--ease), margin .6s}
+.switch-result.show{max-height:200px;opacity:1;margin-top:22px}
+.switch-result p{font-weight:700;margin-bottom:14px}
+
+/* ---------- sobre ---------- */
+.about{padding:120px 0;background:var(--bg-2);border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-photo{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3.4}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-photo .tag{position:absolute;left:18px;bottom:18px;background:rgba(10,17,32,.85);backdrop-filter:blur(8px);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.about-photo .tag svg{width:16px;height:16px;color:var(--lime)}
+.about p{color:var(--muted);margin-bottom:18px;font-size:17.5px}
+.about p strong{color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0}
+.stat{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(255,255,255,.015)}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-style:italic;font-size:44px;line-height:1;color:var(--lime)}
+.stat span{font-size:13.5px;color:var(--muted);font-weight:600}
+
+/* ---------- diferenciais ---------- */
+.features{padding:140px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px;flex-wrap:wrap}
+.sec-head .lead{max-width:440px}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feat{
+  position:relative;overflow:hidden;
+  background:linear-gradient(170deg,var(--surface),var(--bg-2) 80%);
+  border:1px solid var(--line);border-radius:var(--radius);padding:32px 26px 30px;
+  transition:transform .5s var(--ease), border-color .5s var(--ease);
+}
+.feat::before{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--lime-glow),transparent 65%);opacity:0;transition:opacity .5s}
+.feat:hover{transform:translateY(-6px);border-color:rgba(134,194,50,.45)}
+.feat:hover::before{opacity:.7}
+.feat .num{font-family:var(--display);font-weight:700;font-size:14px;color:var(--muted);letter-spacing:.2em}
+.feat .ico{width:58px;height:58px;border-radius:16px;background:rgba(31,69,181,.25);border:1px solid rgba(59,108,240,.35);display:grid;place-items:center;margin:22px 0 24px}
+.feat .ico svg{width:28px;height:28px;color:var(--lime)}
+.feat h3{font-size:30px;font-style:italic;font-weight:800;margin-bottom:12px}
+.feat p{color:var(--muted);font-size:15.5px}
+
+/* ---------- planos ---------- */
+.plans{padding:0 0 140px}
+.plan-card{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:0;
+  border-radius:32px;border:1px solid rgba(134,194,50,.35);
+  background:linear-gradient(135deg,#13254d 0%,#0d172b 60%);
+}
+.plan-card::before{content:"";position:absolute;width:600px;height:600px;left:-200px;top:-300px;background:radial-gradient(circle,rgba(134,194,50,.18),transparent 60%)}
+.plan-left{padding:64px;position:relative}
+.plan-left h2{font-size:clamp(40px,5vw,64px)}
+.price{display:flex;align-items:flex-start;gap:6px;margin:26px 0 8px;font-family:var(--display);font-style:italic;font-weight:900;color:var(--lime);line-height:.8}
+.price .from{font-family:var(--body);font-style:normal;font-weight:700;font-size:15px;color:var(--muted);align-self:center;margin-right:10px;line-height:1.3}
+.price .cur{font-size:36px;margin-top:10px}
+.price .val{font-size:clamp(100px,13vw,150px);letter-spacing:-.03em;text-shadow:0 0 50px rgba(134,194,50,.35)}
+.price .cents{font-size:50px;margin-top:10px}
+.price-note{color:var(--muted);font-size:15px;margin-bottom:34px}
+.plan-right{padding:64px;border-left:1px solid var(--line);background:rgba(10,17,32,.35);position:relative}
+.plan-right h3{font-family:var(--display);font-size:24px;font-style:italic;letter-spacing:.04em;margin-bottom:22px;color:var(--muted)}
+.checks{list-style:none;display:grid;gap:16px}
+.checks li{display:flex;gap:14px;align-items:flex-start;font-weight:600;font-size:16.5px}
+.checks li svg{flex:none;width:24px;height:24px;color:#0a1406;background:var(--lime);border-radius:50%;padding:4px;margin-top:1px}
+
+/* ---------- espaço ---------- */
+.space{padding:140px 0;background:var(--bg-2);border-block:1px solid var(--line)}
+.gallery{
+  display:grid;gap:14px;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:260px 260px 260px;
+  grid-template-areas:
+    "a a b c"
+    "a a d d"
+    "e f f g";
+}
+.g{position:relative;overflow:hidden;border-radius:18px;cursor:zoom-in;background:var(--surface)}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease), filter .6s}
+.g:hover img{transform:scale(1.06)}
+.g figcaption{
+  position:absolute;left:14px;bottom:14px;
+  background:rgba(10,17,32,.82);backdrop-filter:blur(8px);
+  padding:7px 13px;border-radius:10px;font-size:13px;font-weight:700;
+  transform:translateY(8px);opacity:0;transition:.45s var(--ease);
+}
+.g:hover figcaption,.g:focus-visible figcaption{transform:none;opacity:1}
+.gal-dots{display:none;justify-content:center;gap:8px;margin-top:20px}
+.gal-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(170,195,255,.25);cursor:pointer;transition:width .4s var(--ease), background .4s}
+.gal-dots button.on{width:26px;background:var(--lime)}
+.gal-dots button{position:relative}
+.gal-dots button::after{content:"";position:absolute;inset:-14px -6px}
+.g1{grid-area:a}.g2{grid-area:b}.g3{grid-area:c}.g4{grid-area:d}.g5{grid-area:e}.g6{grid-area:f}.g7{grid-area:g}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,9,18,.94);display:none;align-items:center;justify-content:center;padding:30px}
+.lightbox.open{display:flex;animation:fade .3s}
+.lightbox img{max-height:86vh;border-radius:14px}
+.lightbox button{position:absolute;top:20px;right:24px;background:none;border:0;color:#fff;font-size:40px;cursor:pointer;line-height:1}
+@keyframes fade{from{opacity:0}}
+
+/* ---------- como funciona ---------- */
+.steps-sec{padding:140px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;margin-top:20px}
+.steps-line{position:absolute;top:44px;left:8%;right:8%;height:2px;z-index:0}
+.steps-line svg{width:100%;height:4px;overflow:visible}
+.steps-line path{stroke:var(--lime);stroke-width:2;stroke-dasharray:6 8;fill:none}
+.steps-line .draw{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2s var(--ease)}
+.steps.in .steps-line .draw{stroke-dashoffset:0}
+.step{position:relative;z-index:1;text-align:center;padding:0 10px}
+.step .circle{
+  width:88px;height:88px;border-radius:50%;margin:0 auto 26px;display:grid;place-items:center;
+  background:var(--bg);border:2px solid var(--lime);
+  font-family:var(--display);font-weight:900;font-style:italic;font-size:40px;color:var(--lime);
+  box-shadow:0 0 0 10px var(--bg), 0 0 40px -6px var(--lime-glow);
+}
+.step h3{font-size:34px;font-style:italic;font-weight:800;margin-bottom:12px}
+.step p{color:var(--muted);max-width:320px;margin:0 auto}
+.steps-cta{text-align:center;margin-top:60px}
+
+/* ---------- depoimentos ---------- */
+.reviews{padding:140px 0;background:var(--bg-2);border-block:1px solid var(--line);overflow:hidden}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;
+  display:flex;flex-direction:column;gap:20px;position:relative;
+}
+.rev .q{position:absolute;right:24px;top:10px;font-family:Georgia,serif;font-size:110px;line-height:1;color:rgba(134,194,50,.14)}
+.rev blockquote{font-size:21px;font-weight:600;line-height:1.45;flex:1}
+.rev .who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--royal);color:#fff}
+.who b{display:block;font-size:15px}
+.who small{color:var(--muted);font-size:13px}
+.rev-google{
+  background:linear-gradient(160deg,#16306b,var(--surface));
+  justify-content:center;align-items:flex-start;
+}
+.rev-google .score{font-family:var(--display);font-weight:900;font-style:italic;font-size:96px;line-height:.85;color:var(--lime)}
+.rev-google p{color:var(--muted)}
+.rev-google a{font-weight:800;color:var(--text);display:inline-flex;gap:8px;align-items:center;border-bottom:2px solid var(--lime);padding-bottom:2px}
+
+/* ---------- localização ---------- */
+.location{padding:140px 0}
+.loc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:stretch}
+.loc-info{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:38px;display:flex;flex-direction:column;gap:26px}
+.loc-row{display:flex;gap:14px}
+.loc-row .ic{width:42px;height:42px;border-radius:12px;flex:none;background:rgba(31,69,181,.3);display:grid;place-items:center}
+.loc-row .ic svg{width:20px;height:20px;color:var(--lime)}
+.loc-row b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.loc-row p,.loc-row a{font-weight:600}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:6px 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr.today td{color:var(--lime)}
+.hours tr.closed td:last-child{color:var(--muted);font-weight:600}
+.map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:460px;position:relative;background:var(--surface)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.7) brightness(.95)}
+
+/* ---------- CTA final ---------- */
+.final{padding:40px 0 140px}
+.final-box{
+  position:relative;overflow:hidden;border-radius:36px;padding:100px 40px;text-align:center;
+  background:#13254d center/cover;
+}
+/* imagem de fundo só carrega quando a pessoa chega perto (ver script) */
+.final-box.bg-on{background-image:url("assets/img/musculacao-2-800.webp")}
+@media (min-width:901px){.final-box.bg-on{background-image:url("assets/img/musculacao-2.webp")}}
+.final-box::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,17,32,.86),rgba(13,30,70,.9))}
+.final-box > *{position:relative}
+.final-box h2{font-size:clamp(48px,8vw,110px);margin-bottom:22px}
+.final-box .lead{margin:0 auto 40px}
+
+/* ---------- rodapé ---------- */
+footer{border-top:1px solid var(--line);padding:50px 0 120px;color:var(--muted);font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a:hover{color:var(--lime)}
+
+/* ---------- whatsapp flutuante ---------- */
+.wa-float{
+  position:fixed;right:22px;bottom:22px;z-index:60;
+  width:64px;height:64px;border-radius:50%;background:var(--wa);
+  display:grid;place-items:center;color:#fff;
+  box-shadow:0 12px 30px -6px rgba(37,211,102,.6);
+  transition:transform .4s var(--ease), opacity .4s var(--ease);
+  /* aparece só depois que a pessoa passa dos botões do topo */
+  opacity:0;transform:scale(.6) translateY(20px);pointer-events:none;
+}
+.wa-float.show{opacity:1;transform:none;pointer-events:auto}
+.wa-float.show:hover{transform:scale(1.08)}
+.wa-float svg{width:34px;height:34px}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:pulse 2.4s ease-out infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+.wa-tip{
+  position:absolute;right:76px;top:50%;transform:translateY(-50%) translateX(8px);
+  background:#fff;color:#0a1120;font-weight:700;font-size:14px;padding:9px 14px;border-radius:12px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:.4s var(--ease);box-shadow:0 10px 25px -8px rgba(0,0,0,.5);
+}
+.wa-tip.show{opacity:1;transform:translateY(-50%)}
+
+/* ---------- animações de entrada ---------- */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1024px){
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+}
+@media (max-width:900px){
+  .hero-grid,.emo-grid,.about-grid,.plan-card,.loc-grid{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:110px}
+  .hero-media{max-width:520px;margin:10px auto 0;width:100%}
+  .plan-right{border-left:0;border-top:1px solid var(--line)}
+  .plan-left,.plan-right{padding:40px 28px}
+  /* galeria vira carrossel lateral */
+  .gallery{
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:0 -24px;padding:4px 24px 6px;scroll-padding:0 24px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .gallery::-webkit-scrollbar{display:none}
+  .g{flex:0 0 72%;aspect-ratio:3/4.3;scroll-snap-align:center;grid-area:auto!important}
+  .gallery .g.rv{opacity:1;transform:none}
+  .g figcaption{opacity:1;transform:none}
+  .g:hover img{transform:none}
+  .gal-dots{display:flex}
+  .sec-head{gap:14px;margin-bottom:36px}
+  .steps{grid-template-columns:1fr;gap:50px}
+  .steps-line{display:none}
+  .rev-grid{grid-template-columns:1fr}
+  .about-grid .about-photo{order:-1}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav .btn span{display:none}
+  .nav .btn{padding:11px}
+  .hero-ctas .btn{width:100%}
+  .badge{padding:11px 14px;border-radius:14px}
+  .badge b{font-size:28px}
+  .badge-price{left:0;bottom:6%}
+  .badge-tag{right:0;top:auto;bottom:6%;gap:9px}
+  .badge-tag .dot{width:32px;height:32px;border-radius:10px}
+  .badge-tag .dot svg{width:18px;height:18px}
+  .badge-tag span{font-size:13px}
+  .feat-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat{padding:14px 10px}
+  .stat b{font-size:34px}
+  .stat span{display:block;font-size:12.5px;line-height:1.35;margin-top:4px}
+  .hide-sm{display:none}
+  .btn-lg{padding:19px 22px;font-size:17px}
+  .logo-text span{font-size:10.5px;letter-spacing:.46em}
+  .wa-float{width:58px;height:58px;right:16px;bottom:16px}
+  .wa-float svg{width:30px;height:30px}
+  .emotional,.features,.space,.steps-sec,.reviews,.location,.about{padding:90px 0}
+  .plans{padding-bottom:90px}
+  .final-box{padding:70px 20px;border-radius:26px}
+  .final-box .btn{width:100%;white-space:normal}
+  .plan-left .btn,.steps-cta .btn,.about .btn{width:100%;white-space:normal;text-align:center}
+  .price .val{font-size:96px}
+  .sw{font-size:23px}
+  .switches{padding:26px 20px}
+  .loc-info{padding:26px 20px}
+  .map{min-height:340px}
+  .marquee span{font-size:26px}
+  .gallery{margin:0 -16px;padding:4px 16px 6px;scroll-padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  /* mantém as animações decorativas (faixa, neon); só tira os movimentos grandes */
+  .marquee-track{animation-duration:48s}
+  .hero-people{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .hero h1 .line span{transform:none}
+  .emo-big .w{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ícones reutilizados -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" class="logo" aria-label="ProActive Academia, início">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+      <span class="logo-text"><b>ProActive</b><span>ACADEMIA</span></span>
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+    </a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#planos">Planos</a>
+      <a href="#espaco">Espaço</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <a class="btn btn-wa wa-link" data-msg="Olá! Vim pelo site e quero saber mais sobre a ProActive." href="#" target="_blank" rel="noopener">
+      <svg><use href="#i-wa"/></svg><span>Falar no WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Academia em Maracajá - SC</span>
+      <h1>
+        <span class="line"><span>Transforme</span></span>
+        <span class="line"><span>seu corpo</span></span>
+        <span class="line"><span>e sua <em>mente.</em></span></span>
+      </h1>
+      <p class="lead">Treino personalizado e acompanhamento de perto, do primeiro dia ao resultado.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-wa btn-lg wa-link" data-msg="Olá! Quero agendar minha aula experimental na ProActive." href="#" target="_blank" rel="noopener">
+          <svg><use href="#i-wa"/></svg>Agendar aula experimental
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#planos">Ver planos</a>
+      </div>
+      <div class="hero-proof">
+        <span class="stars" aria-label="5 estrelas">★★★★★</span>
+        <span>Avaliações <strong>5 estrelas</strong> dos alunos no Google</span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="neon" aria-hidden="true">
+        <span class="neon-glow"></span>
+        <span class="neon-ring"></span>
+        <span class="neon-ring2"></span>
+        <span class="neon-word">PRO</span>
+        <span class="neon-dots"></span>
+      </div>
+      <div class="hero-people">
+        <img id="heroImg" src="assets/img/modelos-hero.webp" srcset="assets/img/modelos-hero-640.webp 640w, assets/img/modelos-hero.webp 972w" sizes="(max-width:900px) 90vw, 40vw" alt="Mulher e homem com roupa de treino segurando halteres" fetchpriority="high" width="972" height="1296">
+      </div>
+      <div class="badge badge-price">
+        <small>Planos a partir de</small>
+        <b><sup>R$</sup>79,90</b>
+      </div>
+      <div class="badge badge-tag">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M8 6v12M16 6v12M20 9v6M8 12h8"/></svg></span>
+        <span>Treino<br>personalizado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Foco</span><span>Força</span><span>Disciplina</span><span>Saúde</span><span>Constância</span><span>Atitude</span><span>Respeito</span><span>Superação</span>
+    <span>Foco</span><span>Força</span><span>Disciplina</span><span>Saúde</span><span>Constância</span><span>Atitude</span><span>Respeito</span><span>Superação</span>
+  </div>
+</div>
+
+<!-- EMOCIONAL -->
+<section class="emotional">
+  <div class="wrap">
+    <span class="eyebrow rv">Pensa nisso</span>
+    <p class="emo-big" id="emoBig" style="margin-top:22px">Daqui a um ano, você vai agradecer por ter começado hoje.</p>
+
+    <div class="emo-grid">
+      <div class="switches rv">
+        <h3>Ajuste o seu modo</h3>
+        <p>Do jeito que está na nossa parede. Desliga o que te segura.</p>
+        <button class="sw" aria-pressed="true" disabled><span class="lbl">Foco</span><span class="state">ON</span><span class="toggle"></span></button>
+        <button class="sw" aria-pressed="true" disabled><span class="lbl">Motivação</span><span class="state">ON</span><span class="toggle"></span></button>
+        <button class="sw" aria-pressed="true" disabled><span class="lbl">Dedicação</span><span class="state">ON</span><span class="toggle"></span></button>
+        <button class="sw excuse" id="excuse" aria-pressed="true"><span class="lbl">Desculpas</span><span class="state">ON</span><span class="toggle"></span></button>
+        <div class="switch-result" id="switchResult">
+          <p>Pronto. Desculpas desligadas. Agora é só dar o primeiro passo.</p>
+          <a class="btn btn-wa wa-link" data-msg="Olá! Desliguei as desculpas e quero começar a treinar na ProActive." href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Quero começar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about" id="sobre">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <span class="eyebrow">Sobre nós</span>
+      <h2>Não somos só um lugar <em>pra malhar.</em></h2>
+      <p>A ProActive nasceu em Maracajá com uma missão simples: <strong>colocar um estilo de vida ativo e saudável na rotina de quem mora aqui.</strong></p>
+      <p>Somos uma academia de musculação com ambiente acolhedor, pra todas as idades. Aqui cada aluno recebe um treino feito pro seu objetivo, seja emagrecer, ganhar massa, ter mais saúde ou só parar de sentir dor nas costas.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="100">0</b><span>% treino personalizado</span></div>
+        <div class="stat"><b>5★</b><span>avaliação no Google</span></div>
+        <div class="stat"><b data-count="6">0</b><span>dias por semana</span></div>
+      </div>
+      <a class="btn btn-wa wa-link" data-msg="Olá! Quero conhecer a ProActive pessoalmente." href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Quero conhecer a academia</a>
+    </div>
+    <div class="about-photo rv d2">
+      <img src="assets/img/fachada-800.webp" srcset="assets/img/fachada-800.webp 800w, assets/img/fachada.webp 1280w" sizes="(max-width:900px) 80vw, 45vw" alt="Fachada da ProActive Academia na Av. Nossa Sra. da Conceição" loading="lazy">
+      <span class="tag"><svg><use href="#i-pin"/></svg>Av. Nossa Sra. da Conceição, 1440</span>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="features" id="diferenciais">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="eyebrow">Nossos diferenciais</span>
+        <h2>Diferentes objetivos.<br><em>O mesmo lugar.</em></h2>
+      </div>
+      <p class="lead rv d1">Cada treino começa por um motivo diferente. O nosso trabalho é te levar até ele com segurança.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat rv">
+        <span class="num">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M7.5 6.5v11M16.5 6.5v11M20 9v6M7.5 12h9"/></svg></div>
+        <h3>Musculação completa</h3>
+        <p>Máquinas, pesos livres, halteres e área de funcional num espaço amplo e bem ventilado.</p>
+      </article>
+      <article class="feat rv d1">
+        <span class="num">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <h3>Treino personalizado</h3>
+        <p>Nada de ficha copiada. Seu treino é montado pro seu corpo, sua rotina e o seu objetivo.</p>
+      </article>
+      <article class="feat rv d2">
+        <span class="num">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 15l2-3 2 2 2-4"/></svg></div>
+        <h3>Plataforma de treinos</h3>
+        <p>Acompanhe seus treinos e sua evolução pelo celular. Você sabe exatamente o que fazer em cada dia.</p>
+      </article>
+      <article class="feat rv d3">
+        <span class="num">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/></svg></div>
+        <h3>Ambiente acolhedor</h3>
+        <p>Profissionais atenciosos e uma galera que se apoia. Iniciante aqui é bem-vindo de verdade.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="plans" id="planos">
+  <div class="wrap">
+    <div class="plan-card rv">
+      <div class="plan-left">
+        <span class="eyebrow">Planos</span>
+        <h2>Cabe no seu bolso.<br><em>E na sua rotina.</em></h2>
+        <div class="price" aria-label="A partir de R$ 79,90 por mês">
+          <span class="from">a partir<br>de</span>
+          <span class="cur">R$</span><span class="val">79</span><span class="cents">,90</span>
+        </div>
+        <p class="price-note">por mês. Fale com a gente e descubra o plano ideal pra você.</p>
+        <a class="btn btn-wa btn-lg wa-link" data-msg="Olá! Quero saber os valores dos planos da ProActive." href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Consultar planos<span class="hide-sm">&nbsp;no WhatsApp</span></a>
+      </div>
+      <div class="plan-right">
+        <h3>O que está incluso</h3>
+        <ul class="checks">
+          <li><svg><use href="#i-check"/></svg>Acesso à área de musculação completa</li>
+          <li><svg><use href="#i-check"/></svg>Treino personalizado pro seu objetivo</li>
+          <li><svg><use href="#i-check"/></svg>Plataforma pra acompanhar seus treinos</li>
+          <li><svg><use href="#i-check"/></svg>Acompanhamento dos profissionais</li>
+          <li><svg><use href="#i-check"/></svg>Vestiário com chuveiro e armários</li>
+          <li><svg><use href="#i-check"/></svg>Aula experimental antes de decidir</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPAÇO -->
+<section class="space" id="espaco">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="eyebrow">Conheça nosso espaço</span>
+        <h2>Feito pra você<br><em>querer voltar.</em></h2>
+      </div>
+      <p class="lead rv d1">Estrutura nova, bem iluminada e organizada. Toque nas fotos pra ver maior.</p>
+    </div>
+    <div class="gallery">
+      <figure class="g g1 rv" tabindex="0"><img src="assets/img/musculacao-1-800.webp" srcset="assets/img/musculacao-1-800.webp 800w, assets/img/musculacao-1.webp 1280w" sizes="(max-width:900px) 80vw, 45vw" alt="Área de musculação com racks de anilhas e máquinas" loading="lazy"><figcaption>Área de musculação</figcaption></figure>
+      <figure class="g g2 rv d1" tabindex="0"><img src="assets/img/recepcao-800.webp" srcset="assets/img/recepcao-800.webp 800w, assets/img/recepcao.webp 1280w" sizes="(max-width:900px) 80vw, 45vw" alt="Recepção com balcão iluminado e loja de suplementos" loading="lazy"><figcaption>Recepção e suplementos</figcaption></figure>
+      <figure class="g g3 rv d2" tabindex="0"><img src="assets/img/entrada-800.webp" srcset="assets/img/entrada-800.webp 800w, assets/img/entrada.webp 1280w" sizes="(max-width:900px) 80vw, 45vw" alt="Sala de espera com banco estofado e catraca de acesso" loading="lazy"><figcaption>Entrada</figcaption></figure>
+      <figure class="g g4 rv" tabindex="0"><img src="assets/img/musculacao-2-800.webp" srcset="assets/img/musculacao-2-800.webp 800w, assets/img/musculacao-2.webp 1280w" sizes="(max-width:900px) 80vw, 45vw" alt="Bancos, crossover e parede com frases de motivação" loading="lazy"><figcaption>Pesos livres e cabos</figcaption></figure>
+      <figure class="g g5 rv d1" tabindex="0"><img src="assets/img/vestiario-800.webp" srcset="assets/img/vestiario-800.webp 800w, assets/img/vestiario.webp 1280w" sizes="(max-width:900px) 80vw, 45vw" alt="Vestiário com chuveiro e pia" loading="lazy"><figcaption>Vestiário</figcaption></figure>
+      <figure class="g g6 rv d2" tabindex="0"><img src="assets/img/armarios-800.webp" srcset="assets/img/armarios-800.webp 800w, assets/img/armarios.webp 1280w" sizes="(max-width:900px) 80vw, 45vw" alt="Armários guarda-volumes e área de treino" loading="lazy"><figcaption>Armários</figcaption></figure>
+      <figure class="g g7 rv d3" tabindex="0"><img src="assets/img/fachada-800.webp" srcset="assets/img/fachada-800.webp 800w, assets/img/fachada.webp 1280w" sizes="(max-width:900px) 80vw, 45vw" alt="Fachada da academia" loading="lazy"><figcaption>Fachada</figcaption></figure>
+    </div>
+    <div class="gal-dots" id="galDots" aria-label="Fotos do espaço"></div>
+    <div class="steps-cta rv">
+      <a class="btn btn-wa btn-lg wa-link" data-msg="Olá! Vi as fotos do espaço e quero agendar uma visita." href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Agendar uma visita</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="steps-sec" id="como-funciona">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:70px" class="rv">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Três passos até<br>o seu <em>primeiro treino.</em></h2>
+    </div>
+    <div class="steps" id="steps">
+      <div class="steps-line" aria-hidden="true">
+        <svg viewBox="0 0 1000 4" preserveAspectRatio="none"><path class="draw" d="M0 2H1000"/></svg>
+      </div>
+      <div class="step rv">
+        <div class="circle">1</div>
+        <h3>Contato inicial</h3>
+        <p>Manda uma mensagem no WhatsApp. A gente entende o seu objetivo, sua rotina e tira todas as dúvidas.</p>
+      </div>
+      <div class="step rv d1">
+        <div class="circle">2</div>
+        <h3>Aula experimental</h3>
+        <p>Você vem treinar com a gente, conhece o espaço e os profissionais antes de fechar qualquer coisa.</p>
+      </div>
+      <div class="step rv d2">
+        <div class="circle">3</div>
+        <h3>Plano personalizado</h3>
+        <p>Montamos o seu treino e você acompanha tudo pela plataforma. Agora é constância.</p>
+      </div>
+    </div>
+    <div class="steps-cta rv">
+      <a class="btn btn-wa btn-lg wa-link" data-msg="Olá! Quero dar o primeiro passo e agendar minha aula experimental." href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Dar o primeiro passo</a>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="reviews" id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="eyebrow">O que os alunos dizem</span>
+        <h2>Quem treina,<br><em>recomenda.</em></h2>
+      </div>
+      <p class="lead rv d1">Avaliações reais deixadas no Google por quem já faz parte da ProActive.</p>
+    </div>
+    <div class="rev-grid">
+      <article class="rev rv">
+        <span class="q" aria-hidden="true">“</span>
+        <span class="stars" aria-label="5 estrelas">★★★★★</span>
+        <blockquote>Estrutura perfeita, excelentes profissionais! Nota 10!!</blockquote>
+        <div class="who"><span class="avatar">N</span><div><b>Natan Albino</b><small>Avaliação no Google</small></div></div>
+      </article>
+      <article class="rev rv d1">
+        <span class="q" aria-hidden="true">“</span>
+        <span class="stars" aria-label="5 estrelas">★★★★★</span>
+        <blockquote>Excelente profissional e bom atendimento.</blockquote>
+        <div class="who"><span class="avatar" style="background:#b8336a">D</span><div><b>Daniel Farias</b><small>Local Guide no Google</small></div></div>
+      </article>
+      <article class="rev rev-google rv d2">
+        <span class="score">5★</span>
+        <p>Avaliações de 5 estrelas deixadas por alunos no Google. Veja todas e deixe a sua.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=ProActive+Academia+Maracaj%C3%A1" target="_blank" rel="noopener">Ver avaliações no Google <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="location" id="localizacao">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="eyebrow">Localização</span>
+        <h2>Fácil de chegar.<br><em>Difícil de largar.</em></h2>
+      </div>
+      <p class="lead rv d1">No centro de Maracajá, na avenida principal, com bicicletário na frente.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-info rv">
+        <div class="loc-row">
+          <span class="ic"><svg><use href="#i-pin"/></svg></span>
+          <div><b>Endereço</b><p>Av. Nossa Sra. da Conceição, 1440<br>Vila Beatriz, Maracajá - SC, 88915-000</p></div>
+        </div>
+        <div class="loc-row">
+          <span class="ic"><svg><use href="#i-wa"/></svg></span>
+          <div><b>WhatsApp</b><a class="wa-link" data-msg="Olá! Vim pelo site da ProActive." href="#" target="_blank" rel="noopener">(48) 98850-1803</a></div>
+        </div>
+        <div>
+          <b style="display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Horários</b>
+          <table class="hours" id="hours">
+            <tr data-d="1"><td>Segunda</td><td>6h às 11h · 15h às 22h</td></tr>
+            <tr data-d="2"><td>Terça</td><td>6h às 11h · 15h às 22h</td></tr>
+            <tr data-d="3"><td>Quarta</td><td>6h às 11h · 15h às 22h</td></tr>
+            <tr data-d="4"><td>Quinta</td><td>6h às 11h · 15h às 22h</td></tr>
+            <tr data-d="5"><td>Sexta</td><td>6h às 11h · 15h às 21h</td></tr>
+            <tr data-d="6"><td>Sábado</td><td>9h às 12h</td></tr>
+            <tr data-d="0" class="closed"><td>Domingo</td><td>Fechado</td></tr>
+          </table>
+        </div>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Nossa+Sra.+da+Concei%C3%A7%C3%A3o,+1440+-+Vila+Beatriz,+Maracaj%C3%A1+-+SC,+88915-000" target="_blank" rel="noopener">Como chegar no Google Maps <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="map rv d1">
+        <iframe title="Mapa da ProActive Academia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Av.+Nossa+Sra.+da+Concei%C3%A7%C3%A3o,+1440,+Maracaj%C3%A1+-+SC,+88915-000&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="wrap">
+    <div class="final-box rv">
+      <span class="eyebrow">Vem fazer parte</span>
+      <h2>O melhor dia pra começar<br>é <em>hoje.</em></h2>
+      <p class="lead">Manda um oi no WhatsApp e agende a sua aula experimental. A gente te espera.</p>
+      <a class="btn btn-wa btn-lg wa-link" data-msg="Olá! Quero começar hoje na ProActive. Como agendo minha aula experimental?" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Chamar no WhatsApp agora</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#topo" class="logo" aria-label="ProActive Academia">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+      <span class="logo-text"><b>ProActive</b><span>ACADEMIA</span></span>
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+    </a>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/proactive.academia/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/PerformanceacademiaTF/" target="_blank" rel="noopener">Facebook</a>
+      <a class="wa-link" data-msg="Olá! Vim pelo site da ProActive." href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#localizacao">Localização</a>
+    </div>
+    <p>© <span id="year"></span> ProActive Academia · Maracajá - SC</p>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a class="wa-float wa-link" data-msg="Olá! Vim pelo site e quero saber mais sobre a ProActive." href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <span class="wa-tip" id="waTip">Fale com a gente 👋</span>
+  <svg><use href="#i-wa"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button type="button" aria-label="Fechar">×</button>
+  <img alt="">
+</div>
+
+<script>
+(function(){
+  var PHONE = "5548988501803";
+
+  // links do WhatsApp com mensagem pronta
+  document.querySelectorAll(".wa-link").forEach(function(a){
+    var msg = a.getAttribute("data-msg") || "Olá! Vim pelo site da ProActive.";
+    a.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // nav ao rolar
+  var nav = document.getElementById("nav");
+  var onScroll = function(){ nav.classList.toggle("scrolled", window.scrollY > 30); };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // entradas ao rolar
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".rv, #steps").forEach(function(el){ io.observe(el); });
+
+  // contadores
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target, end = +el.dataset.count, t0 = null;
+      var step = function(t){ if(!t0) t0 = t; var p = Math.min((t - t0)/1400, 1);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); cio.unobserve(el);
+    });
+  }, {threshold:.6});
+  document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+
+  // frase emocional acende palavra por palavra conforme rola
+  var big = document.getElementById("emoBig");
+  var hl = ["agradecer","começado","hoje."];
+  big.innerHTML = big.textContent.trim().split(/\s+/).map(function(w){
+    var cls = hl.indexOf(w.toLowerCase()) > -1 ? "w hl" : "w";
+    return '<span class="'+cls+'">'+w+'</span>';
+  }).join(" ");
+  var words = big.querySelectorAll(".w");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lastLit = -1;
+  var lightWords = function(){
+    var r = big.getBoundingClientRect(), vh = window.innerHeight;
+    var p = (vh * .85 - r.top) / (r.height + vh * .35);
+    var n = Math.max(0, Math.min(words.length, Math.round(p * words.length)));
+    if(n === lastLit) return; lastLit = n;
+    words.forEach(function(w,i){ w.classList.toggle("on", i < n); });
+  };
+  if(reduce){ words.forEach(function(w){ w.classList.add("on"); }); }
+  else { window.addEventListener("scroll", lightWords, {passive:true}); lightWords(); }
+
+  // parallax leve na foto do hero
+  var heroImg = document.getElementById("heroImg");
+  if(!reduce){
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        var y = Math.min(window.scrollY, 900);
+        heroImg.style.transform = "translateX(-50%) translateY(" + (y * .05) + "px)";
+        ticking = false;
+      });
+    }, {passive:true});
+  }
+
+  // interruptor "Desculpas"
+  var excuse = document.getElementById("excuse"), result = document.getElementById("switchResult");
+  excuse.addEventListener("click", function(){
+    var on = excuse.getAttribute("aria-pressed") === "true";
+    excuse.setAttribute("aria-pressed", on ? "false" : "true");
+    excuse.querySelector(".state").textContent = on ? "OFF" : "ON";
+    result.classList.toggle("show", on);
+  });
+
+  // horário de hoje destacado
+  var today = new Date().getDay();
+  var row = document.querySelector('#hours tr[data-d="'+today+'"]');
+  if(row) row.classList.add("today");
+
+  // galeria em tela cheia
+  var lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
+  var openLb = function(img){ lbImg.src = img.src.replace("-800.webp", ".webp"); lbImg.alt = img.alt; lb.classList.add("open"); };
+  var closeLb = function(){ lb.classList.remove("open"); };
+  document.querySelectorAll(".g").forEach(function(f){
+    var img = f.querySelector("img");
+    f.addEventListener("click", function(){ openLb(img); });
+    f.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openLb(img); } });
+  });
+  lb.addEventListener("click", function(e){ if(e.target !== lbImg) closeLb(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeLb(); });
+
+  // fundo do CTA final só carrega quando estiver perto
+  var finalBox = document.querySelector(".final-box");
+  var fio = new IntersectionObserver(function(e){
+    if(e[0].isIntersecting){ finalBox.classList.add("bg-on"); fio.disconnect(); }
+  }, {rootMargin:"800px 0px"});
+  fio.observe(finalBox);
+
+  // carrossel da galeria no celular: indicadores + rolagem automática
+  var gal = document.querySelector(".gallery"), dotsBox = document.getElementById("galDots");
+  var cards = Array.prototype.slice.call(gal.querySelectorAll(".g"));
+  var isCarousel = function(){ return gal.scrollWidth > gal.clientWidth + 4; };
+  cards.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", "Foto " + (i + 1));
+    b.addEventListener("click", function(){ goTo(i); pause(); });
+    dotsBox.appendChild(b);
+  });
+  var dots = dotsBox.querySelectorAll("button");
+  var current = function(){
+    var mid = gal.scrollLeft + gal.clientWidth / 2, best = 0, dist = Infinity;
+    cards.forEach(function(c, i){ var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if(d < dist){ dist = d; best = i; } });
+    return best;
+  };
+  var goTo = function(i){
+    var c = cards[i];
+    gal.scrollTo({left: c.offsetLeft - (gal.clientWidth - c.offsetWidth) / 2, behavior: "smooth"});
+  };
+  var paintDots = function(){ var k = current(); dots.forEach(function(d, i){ d.classList.toggle("on", i === k); }); };
+  gal.addEventListener("scroll", function(){ requestAnimationFrame(paintDots); }, {passive:true});
+  paintDots();
+
+  var pausedUntil = 0, galVisible = false;
+  var pause = function(){ pausedUntil = Date.now() + 6000; };
+  ["pointerdown","touchstart","wheel"].forEach(function(ev){ gal.addEventListener(ev, pause, {passive:true}); });
+  new IntersectionObserver(function(e){ galVisible = e[0].isIntersecting; }, {threshold:.4}).observe(gal);
+  setInterval(function(){
+    if(!isCarousel() || !galVisible || Date.now() < pausedUntil || lb.classList.contains("open")) return;
+    goTo((current() + 1) % cards.length);
+  }, 3200);
+
+  // balãozinho do WhatsApp aparece depois de alguns segundos
+  var tip = document.getElementById("waTip"), waFloat = document.querySelector(".wa-float"), tipShown = false;
+  var heroCtas = document.querySelector(".hero-ctas");
+  var toggleFloat = function(){
+    var show = heroCtas.getBoundingClientRect().bottom < 0;
+    waFloat.classList.toggle("show", show);
+    if(show && !tipShown){
+      tipShown = true;
+      setTimeout(function(){ tip.classList.add("show"); setTimeout(function(){ tip.classList.remove("show"); }, 5000); }, 1200);
+    }
+  };
+  window.addEventListener("scroll", toggleFloat, {passive:true}); toggleFloat();
+})();
+</script>
+</body>
+</html>
