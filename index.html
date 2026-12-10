@@ -377,7 +377,6 @@ h2 em,h1 em{font-style:italic;color:var(--lime)}
 .hours{width:100%;border-collapse:collapse;font-size:15px}
 .hours td{padding:6px 0;border-bottom:1px dashed var(--line)}
 .hours td:last-child{text-align:right;font-weight:700}
-.hours tr.today td{color:var(--lime)}
 .hours tr.closed td:last-child{color:var(--muted);font-weight:600}
 .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:460px;position:relative;background:var(--surface)}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.7) brightness(.95)}
@@ -954,11 +953,6 @@ footer{border-top:1px solid var(--line);padding:50px 0 120px;color:var(--muted);
     excuse.querySelector(".state").textContent = on ? "OFF" : "ON";
     result.classList.toggle("show", on);
   });
-
-  // horário de hoje destacado
-  var today = new Date().getDay();
-  var row = document.querySelector('#hours tr[data-d="'+today+'"]');
-  if(row) row.classList.add("today");
 
   // galeria em tela cheia
   var lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
